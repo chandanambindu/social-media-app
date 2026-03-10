@@ -1,0 +1,241 @@
+{
+  "info": {
+    "name": "Media Platform API",
+    "description": "API collection for social media platform backend",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create or Update User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/users/create-or-update",
+            "body": {
+              "clerkId": "user_123",
+              "email": "user@example.com",
+              "firstName": "John",
+              "lastName": "Doe"
+            }
+          }
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/users/:userId"
+          }
+        },
+        {
+          "name": "Get User by Clerk ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/users/clerk/:clerkId"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/users"
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:5000/api/users/:userId",
+            "body": {
+              "username": "johndoe",
+              "bio": "Software developer",
+              "profileImage": "https://example.com/image.jpg"
+            }
+          }
+        },
+        {
+          "name": "Follow User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/users/:userId/follow",
+            "body": {
+              "followerId": "follower_user_id"
+            }
+          }
+        },
+        {
+          "name": "Unfollow User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/users/:userId/unfollow",
+            "body": {
+              "followerId": "follower_user_id"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5000/api/users/:userId"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/posts/:authorId",
+            "body": {
+              "content": "This is my first post!",
+              "image": "https://example.com/image.jpg",
+              "visibility": "public"
+            }
+          }
+        },
+        {
+          "name": "Get All Posts",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/posts?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Posts by User",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/posts/user/:userId?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Single Post",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/posts/:postId"
+          }
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:5000/api/posts/:postId",
+            "body": {
+              "content": "Updated content",
+              "visibility": "private"
+            }
+          }
+        },
+        {
+          "name": "Like Post",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/posts/:postId/like",
+            "body": {
+              "userId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Unlike Post",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/posts/:postId/unlike",
+            "body": {
+              "userId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5000/api/posts/:postId"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Create Comment",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/comments/:postId",
+            "body": {
+              "content": "Great post!",
+              "authorId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Get Comments by Post",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/comments/post/:postId?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Single Comment",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/comments/:commentId"
+          }
+        },
+        {
+          "name": "Update Comment",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:5000/api/comments/:commentId",
+            "body": {
+              "content": "Updated comment"
+            }
+          }
+        },
+        {
+          "name": "Reply to Comment",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/comments/:commentId/reply",
+            "body": {
+              "content": "Reply text",
+              "authorId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Like Comment",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/comments/:commentId/like",
+            "body": {
+              "userId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Unlike Comment",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/api/comments/:commentId/unlike",
+            "body": {
+              "userId": "user_id"
+            }
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5000/api/comments/:commentId"
+          }
+        }
+      ]
+    }
+  ]
+}
